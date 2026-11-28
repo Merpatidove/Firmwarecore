@@ -21,12 +21,14 @@ HEADING = re.compile(
 
 
 def clean_line(l):
-    """Drop PDF-extraction garbage: font-subset 'id' prefixes, repeated
-    'id' tokens, page numbers, dot-leader TOC lines, binary junk."""
+    """Drop PDF-extraction garbage. Text stays UTF-8: the device renders
+    full Unicode via the built-in u8g2 unifont (no transliteration)."""
     l = l.strip()
     if not l or '\ufffd' in l:
         return ''
-    l = l.encode('ascii', 'ignore').decode()
+    # device renders full Unicode (u8g2 unifont): keep UTF-8. Only drop
+    # PDF-ligature private-use chars (ﬁ ﬂ) the font lacks.
+    l = ''.join(c for c in l if not (0xE000 <= ord(c) <= 0xF8FF))
     l = re.sub(r'\bid(?=[A-Z])', '', l)          # idDAFTAR -> DAFTAR
     l = re.sub(r'(?:\bid\s+)+', '', l).strip()   # "id id id" page headers
     l = re.sub(r'^\d{1,3}\s+', '', l)            # leading page number
@@ -85,7 +87,7 @@ def build(a, lines):
     buf = bytearray()
     rows = []
     for title, text in sections:
-        piece = ('\n'.join(chunk(text)) + '\n').encode('ascii')
+        piece = ('\n'.join(chunk(text)) + '\n').encode('utf-8')
         if len(buf) + len(piece) > a.limit:
             print(f'stop: buffer penuh sebelum "{title[:30]}"')
             break
@@ -101,10 +103,73 @@ def stream_bytes(a, rows, buf):
     if a.theme is not None:
         out += f'\x01T {a.theme}\n'.encode('ascii')
     for off, title in rows:
-        out += f'\x01S {off}\t{title}\n'.encode('ascii')
+        out += f'\x01S {off}\t{title}\n'.encode('utf-8', 'replace')
     out += bytes(buf)
     out += b'\x01E\n'
     return bytes(out)
+
+
+def send_to_sd(a, rows, buf):
+    """USB -> board -> SD: send 0x01 W <name>, relay the stream, then E.
+    Board writes every byte to the SD file; W/E framing excluded."""
+    try:
+        import serial
+    except ImportError:
+        print('butuh pyserial: pakai python PlatformIO')
+        sys.exit(1)
+    ser = serial.Serial()
+    ser.port = a.port
+    ser.baudrate = a.baud
+    ser.timeout = 2
+    ser.write_timeout = 10
+    ser.dtr = False
+    ser.rts = False
+    ser.open()
+    print(f'port {a.port} open')
+    time.sleep(0.5)
+    ser.dtr = True
+    time.sleep(1.0)
+    acc = b''
+    deadline = time.time() + 8
+    while time.time() < deadline:
+        if ser.in_waiting:
+            acc += ser.read(ser.in_waiting)
+        if b'[rsvp] ready' in acc:
+            break
+        time.sleep(0.2)
+
+    name = a.sd_name + ('' if a.sd_name.endswith('.rsvp') else '.rsvp')
+    try:
+        ser.write(f'\x01W /{name}\n'.encode('ascii'))
+        ser.flush()
+        time.sleep(0.2)
+        data = stream_bytes(a, rows, buf)
+        i, n = 0, len(data)
+        while i < n:
+            blk = data[i:i + 256]
+            ser.write(blk)
+            i += len(blk)
+            # flow control: give the board time to hit the SD card;
+            # its RX has no credit protocol, so pace at ~8KB/s worst case
+            time.sleep(0.02)
+        ser.flush()
+        # stream already ends with 0x01E\n -> board closes the file
+    except serial.SerialTimeoutException:
+        print('WRITE TIMEOUT — ulangi.')
+        ser.close()
+        sys.exit(2)
+
+    out = b''
+    deadline = time.time() + 60  # SD write of a full book can be slow
+    while time.time() < deadline:
+        if ser.in_waiting:
+            out += ser.read(ser.in_waiting)
+        if b'[sd] wrote' in out or b'ERROR' in out:
+            break
+        time.sleep(0.2)
+    print('device:', out[-200:])
+    ser.close()
+    print('DONE' if b'[sd] wrote' in out else 'NO CONFIRMATION')
 
 
 def send_book(a, rows, buf):
@@ -188,6 +253,10 @@ def main():
     ap.add_argument('--dry-run', action='store_true')
     ap.add_argument('--out', default=None,
                     help='write the .rsvp file for SD cards instead of serial')
+    ap.add_argument('--to-sd', action='store_true',
+                    help='send over serial; board writes it to the SD card')
+    ap.add_argument('--sd-name', default='book.rsvp',
+                    help='filename on the SD card for --to-sd')
     ap.add_argument('--verify', default=None,
                     help='re-parse this .rsvp and diff against --file output')
     a = ap.parse_args()
@@ -224,6 +293,9 @@ def main():
             print(f'  {off:7d}  {t}')
         if len(rows) > 12:
             print('  ...')
+        return
+    if a.to_sd:
+        send_to_sd(a, rows, buf)
         return
     send_book(a, rows, buf)
 

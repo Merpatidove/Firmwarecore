@@ -39,6 +39,8 @@ void rs_init(rsvp_stream *s, char *buf, uint32_t buf_cap,
     s->in_ctl = false;
     s->end_seen = false;
     s->theme_req = -1;
+    s->ctl_dispatched = false;
+    s->last_ctl[0] = 0;
 }
 
 void rs_feed(rsvp_stream *s, char c)
@@ -50,6 +52,11 @@ void rs_feed(rsvp_stream *s, char c)
         if (c == '\n') { /* control line complete: dispatch */
             s->in_ctl = false;
             s->ctl[s->ctl_len] = 0;
+            /* expose the raw line for board-side command snooping */
+            for (uint8_t k = 0; k <= s->ctl_len && k < RSVP_STREAM_CTL_MAX;
+                 k++)
+                s->last_ctl[k] = s->ctl[k];
+            s->ctl_dispatched = true;
             if (s->ctl[0] == 'S' && s->ctl[1] == ' ' &&
                 s->n_sections < s->max_sections) {
                 /* find the tab manually (no strchr in freestanding) */

@@ -14,6 +14,9 @@
 #ifndef RSVP_RENDER_H
 #define RSVP_RENDER_H
 
+/* U8g2lib.h must come first when BOARD_U8G2 is set: including it before
+ * Arduino_GFX arms U8G2_FONT_SUPPORT (setUTF8Print, u8g2 setFont). */
+#include <U8g2lib.h>
 #include <Arduino_GFX_Library.h>
 #include "rsvp_core.h"
 
@@ -23,9 +26,15 @@ typedef struct {
     uint16_t pivot_x; /* ORP column (px) the pivot glyph is parked at */
     uint16_t w, h;   /* logical (post-rotation) screen dims */
     uint16_t status_rgb565; /* status-bar text color (see deviation 3) */
+    bool u8g2;       /* UTF-8 u8g2 font mode (pivot/char_w = byte metrics,
+                      * approximate for multi-byte glyphs) */
 } rsvp_render_cfg;
 
-/* Draw one chunk centered vertically, pivot parked at cfg.pivot_x. */
+/* Draw one chunk centered vertically, pivot parked at cfg.pivot_x.
+ * cfg.u8g2: UTF-8 text via the built-in u8g2 unifont (all of Unicode);
+ * the 3-pass accent split works because write() decodes byte-wise and
+ * pivot_byte always lands inside a glyph's byte sequence — worst case a
+ * combining mark gets the accent, never a wrong letter. */
 static inline void rsvp_render_frame(Arduino_GFX *gfx, const rsvp_view &v,
                                      const rsvp_theme &t,
                                      const rsvp_render_cfg &cfg)
@@ -40,13 +49,21 @@ static inline void rsvp_render_frame(Arduino_GFX *gfx, const rsvp_view &v,
     line[n] = 0;
 
     gfx->setTextBound(0, 0, cfg.w, cfg.h);
-    gfx->setTextSize(cfg.font);
+    if (cfg.u8g2) {
+        gfx->setTextSize(1); /* u8g2 fonts ignore textsize */
+        gfx->setUTF8Print(true);
+    } else {
+        gfx->setTextSize(cfg.font);
+    }
 
-    /* ORP parking (deviation 1): shift left so the pivot lands on pivot_x */
+    /* ORP parking (deviation 1): shift left so the pivot lands on pivot_x.
+     * u8g2 glyph widths differ from char_w, so this is approximate — good
+     * enough: the eye anchor stays within ±1 glyph of the mark. */
     int16_t x = (int16_t)cfg.pivot_x - (int16_t)(v.pivot_byte * cfg.char_w);
     if (x < 0)
         x = 0;
-    int16_t y = ((int16_t)cfg.h - 8 * (int16_t)cfg.font) / 2;
+    int16_t glyph_h = cfg.u8g2 ? 16 : 8 * (int16_t)cfg.font;
+    int16_t y = ((int16_t)cfg.h - glyph_h) / 2;
     gfx->setCursor(x, y);
 
     /* 3 passes: fg, accent pivot glyph, fg */
@@ -58,6 +75,8 @@ static inline void rsvp_render_frame(Arduino_GFX *gfx, const rsvp_view &v,
     if (i < n) gfx->write(line[i++]);
     gfx->setTextColor(t.fg.rgb565);
     for (; i < n; i++) gfx->write(line[i]);
+    if (cfg.u8g2)
+        gfx->setUTF8Print(false);
 }
 
 /* Status line: "<wpm> wpm  <theme>" bottom-left, size 1, fixed grey. */

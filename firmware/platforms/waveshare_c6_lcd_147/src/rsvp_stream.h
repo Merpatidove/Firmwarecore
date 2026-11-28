@@ -48,6 +48,9 @@ typedef struct {
     /* protocol results */
     bool end_seen;  /* 0x01 E received */
     int theme_req;  /* 0x01 T <idx>, -1 = none seen */
+    bool ctl_dispatched; /* a control line completed since last poll */
+    char last_ctl[RSVP_STREAM_CTL_MAX]; /* that line, verbatim (main.cpp
+        snoops it for commands rs_feed ignores, e.g. SD-write relay) */
 } rsvp_stream;
 
 void rs_init(rsvp_stream *s, char *buf, uint32_t buf_cap,
