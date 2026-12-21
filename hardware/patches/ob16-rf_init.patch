@@ -1,0 +1,76 @@
+diff --git a/firmware/platforms/waveshare_c6_lcd_147/src/rsvp_file.c b/firmware/platforms/waveshare_c6_lcd_147/src/rsvp_file.c
+index 2457ae4..054fb82 100644
+--- a/firmware/platforms/waveshare_c6_lcd_147/src/rsvp_file.c
++++ b/firmware/platforms/waveshare_c6_lcd_147/src/rsvp_file.c
+@@ -11,6 +11,33 @@
+  * position; logical->file mapping walks the skip map. */
+ #include "rsvp_file.h"
+ 
++/* OB-16: rf_init is declared in rsvp_file.h and called by every board
++ * main.cpp + test_rfile.c, but was never defined anywhere upstream
++ * (fw/main tip and Firmwarecore dump both lack it) - SD platforms
++ * cannot link. Defined here per the header contract; rf_scan
++ * re-zeroes scan state. */
++void rf_init(rf_reader *f, const rf_io *io, char *win, uint32_t win_cap,
++             rsvp_section *sections, uint16_t max_sections,
++             char (*titles)[RSVP_STREAM_TITLE_MAX])
++{
++    f->io = *io;
++    f->win = win;
++    f->win_cap = win_cap;
++    f->sections = sections;
++    f->max_sections = max_sections;
++    f->titles = titles;
++    f->n_sections = 0;
++    f->n_skips = 0;
++    f->file_len = 0;
++    f->stream_len = 0;
++    f->win_start = 0;
++    f->win_len = 0;
++    f->pos = 0;
++    f->end_seen = false;
++    f->theme_req = -1;
++    f->overflow = false;
++}
++
+ /* The real scan: one persistent parser + skip accounting per byte. */
+ bool rf_scan(rf_reader *f)
+ {
+diff --git a/firmware/rsvp_file.c b/firmware/rsvp_file.c
+index 2457ae4..054fb82 100644
+--- a/firmware/rsvp_file.c
++++ b/firmware/rsvp_file.c
+@@ -11,6 +11,33 @@
+  * position; logical->file mapping walks the skip map. */
+ #include "rsvp_file.h"
+ 
++/* OB-16: rf_init is declared in rsvp_file.h and called by every board
++ * main.cpp + test_rfile.c, but was never defined anywhere upstream
++ * (fw/main tip and Firmwarecore dump both lack it) - SD platforms
++ * cannot link. Defined here per the header contract; rf_scan
++ * re-zeroes scan state. */
++void rf_init(rf_reader *f, const rf_io *io, char *win, uint32_t win_cap,
++             rsvp_section *sections, uint16_t max_sections,
++             char (*titles)[RSVP_STREAM_TITLE_MAX])
++{
++    f->io = *io;
++    f->win = win;
++    f->win_cap = win_cap;
++    f->sections = sections;
++    f->max_sections = max_sections;
++    f->titles = titles;
++    f->n_sections = 0;
++    f->n_skips = 0;
++    f->file_len = 0;
++    f->stream_len = 0;
++    f->win_start = 0;
++    f->win_len = 0;
++    f->pos = 0;
++    f->end_seen = false;
++    f->theme_req = -1;
++    f->overflow = false;
++}
++
+ /* The real scan: one persistent parser + skip accounting per byte. */
+ bool rf_scan(rf_reader *f)
+ {

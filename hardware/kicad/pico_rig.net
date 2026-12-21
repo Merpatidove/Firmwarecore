@@ -1,0 +1,1484 @@
+(export
+	(version "E")
+	(design
+		(source "D:\\Bacakilat\\hardware\\kicad\\pico_rig.kicad_sch")
+		(date "2026-12-20T13:48:06")
+		(tool "Eeschema 10.0.8")
+		(sheet
+			(number "1")
+			(name "/")
+			(tstamps "/")
+			(title_block
+				(title "Bacakilat - Pico Rig")
+				(company)
+				(rev "3 (tidy wired redraw; nets identical to rev-1 label style)")
+				(date "2026-12-20")
+				(source "pico_rig.kicad_sch")
+				(comment
+					(number "1")
+					(value "ERC 0 errors; cmp_nets 17/17; check_netlist 1:1 vs pinmap")
+				)
+				(comment
+					(number "2")
+					(value "C1 VSYS 22u / C2 3V3 22u / C3 TFT 100n / R1 R2 CS pull-ups 10k / BL off at SD writes")
+				)
+				(comment
+					(number "3")
+					(value "")
+				)
+				(comment
+					(number "4")
+					(value "")
+				)
+				(comment
+					(number "5")
+					(value "")
+				)
+				(comment
+					(number "6")
+					(value "")
+				)
+				(comment
+					(number "7")
+					(value "")
+				)
+				(comment
+					(number "8")
+					(value "")
+				)
+				(comment
+					(number "9")
+					(value "")
+				)
+			)
+		)
+	)
+	(components
+		(comp
+			(ref "BAT1")
+			(value "LiPo 1S 3.7V")
+			(fields
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "pico_rig")
+				(part "LiPo_1S")
+				(description "LiPo 1S 3.7V")
+			)
+			(property
+				(name "Sheetname")
+				(value "pico_rig")
+			)
+			(property
+				(name "Sheetfile")
+				(value "pico_rig.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "00000000-0000-4000-8000-000000000032")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C1")
+			(value "22uF")
+			(fields
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "pico_rig")
+				(part "C")
+				(description "Capacitor")
+			)
+			(property
+				(name "Sheetname")
+				(value "pico_rig")
+			)
+			(property
+				(name "Sheetfile")
+				(value "pico_rig.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "00000000-0000-0000-0000-000000000070")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C2")
+			(value "22uF")
+			(fields
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "pico_rig")
+				(part "C")
+				(description "Capacitor")
+			)
+			(property
+				(name "Sheetname")
+				(value "pico_rig")
+			)
+			(property
+				(name "Sheetfile")
+				(value "pico_rig.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "00000000-0000-0000-0000-000000000073")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C3")
+			(value "100nF")
+			(fields
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "pico_rig")
+				(part "C")
+				(description "Capacitor")
+			)
+			(property
+				(name "Sheetname")
+				(value "pico_rig")
+			)
+			(property
+				(name "Sheetfile")
+				(value "pico_rig.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "00000000-0000-0000-0000-000000000076")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "CHG1")
+			(value "TP4057 LiPo Charger")
+			(fields
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "pico_rig")
+				(part "TP4057")
+				(description "TP4057 LiPo Charger")
+			)
+			(property
+				(name "Sheetname")
+				(value "pico_rig")
+			)
+			(property
+				(name "Sheetfile")
+				(value "pico_rig.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "00000000-0000-4000-8000-000000000029")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "3")
+						)
+						(pin
+							(num "4")
+						)
+						(pin
+							(num "5")
+						)
+						(pin
+							(num "6")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "DISP1")
+			(value "ST7789 240x320 SPI TFT")
+			(fields
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "pico_rig")
+				(part "TFT_ST7789")
+				(description "ST7789 240x320 SPI TFT")
+			)
+			(property
+				(name "Sheetname")
+				(value "pico_rig")
+			)
+			(property
+				(name "Sheetfile")
+				(value "pico_rig.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "00000000-0000-4000-8000-00000000001a")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "3")
+						)
+						(pin
+							(num "4")
+						)
+						(pin
+							(num "5")
+						)
+						(pin
+							(num "6")
+						)
+						(pin
+							(num "7")
+						)
+						(pin
+							(num "8")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "ENC1")
+			(value "KY-040 Rotary Encoder")
+			(fields
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "pico_rig")
+				(part "Encoder_KY040")
+				(description "KY-040 Rotary Encoder")
+			)
+			(property
+				(name "Sheetname")
+				(value "pico_rig")
+			)
+			(property
+				(name "Sheetfile")
+				(value "pico_rig.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "00000000-0000-4000-8000-00000000002f")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "3")
+						)
+						(pin
+							(num "4")
+						)
+						(pin
+							(num "5")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R1")
+			(value "10k")
+			(fields
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "pico_rig")
+				(part "R")
+				(description "Resistor")
+			)
+			(property
+				(name "Sheetname")
+				(value "pico_rig")
+			)
+			(property
+				(name "Sheetfile")
+				(value "pico_rig.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "00000000-0000-0000-0000-000000000079")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R2")
+			(value "10k")
+			(fields
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "pico_rig")
+				(part "R")
+				(description "Resistor")
+			)
+			(property
+				(name "Sheetname")
+				(value "pico_rig")
+			)
+			(property
+				(name "Sheetfile")
+				(value "pico_rig.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "00000000-0000-0000-0000-00000000007c")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "SD1")
+			(value "microSD Card Module (SPI)")
+			(fields
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "pico_rig")
+				(part "SD_Module")
+				(description "microSD Card Module (SPI)")
+			)
+			(property
+				(name "Sheetname")
+				(value "pico_rig")
+			)
+			(property
+				(name "Sheetfile")
+				(value "pico_rig.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "00000000-0000-4000-8000-000000000022")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "3")
+						)
+						(pin
+							(num "4")
+						)
+						(pin
+							(num "5")
+						)
+						(pin
+							(num "6")
+						)
+						(pin
+							(num "7")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "U1")
+			(value "Raspberry Pi Pico")
+			(fields
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "pico_rig")
+				(part "PicoModule")
+				(description "Raspberry Pi Pico")
+			)
+			(property
+				(name "Sheetname")
+				(value "pico_rig")
+			)
+			(property
+				(name "Sheetfile")
+				(value "pico_rig.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "00000000-0000-4000-8000-000000000011")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "40")
+						)
+						(pin
+							(num "36")
+						)
+						(pin
+							(num "24")
+						)
+						(pin
+							(num "25")
+						)
+						(pin
+							(num "21")
+						)
+						(pin
+							(num "32")
+						)
+						(pin
+							(num "31")
+						)
+						(pin
+							(num "6")
+						)
+						(pin
+							(num "39")
+						)
+						(pin
+							(num "37")
+						)
+						(pin
+							(num "38")
+						)
+						(pin
+							(num "9")
+						)
+						(pin
+							(num "7")
+						)
+						(pin
+							(num "4")
+						)
+						(pin
+							(num "5")
+						)
+						(pin
+							(num "17")
+						)
+					)
+				)
+			)
+		)
+	)
+	(groups)
+	(variants)
+	(libparts
+		(libpart
+			(lib "pico_rig")
+			(part "C")
+			(description "Capacitor")
+			(fields
+				(field
+					(name "Reference") "C")
+				(field
+					(name "Value") "Capacitor")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Capacitor")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "pico_rig")
+			(part "Encoder_KY040")
+			(description "KY-040 Rotary Encoder")
+			(fields
+				(field
+					(name "Reference") "U")
+				(field
+					(name "Value") "KY-040 Rotary Encoder")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "KY-040 Rotary Encoder")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "CLK")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "DT")
+					(type "passive")
+				)
+				(pin
+					(num "3")
+					(name "SW")
+					(type "passive")
+				)
+				(pin
+					(num "4")
+					(name "GND")
+					(type "passive")
+				)
+				(pin
+					(num "5")
+					(name "+")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "pico_rig")
+			(part "LiPo_1S")
+			(description "LiPo 1S 3.7V")
+			(fields
+				(field
+					(name "Reference") "U")
+				(field
+					(name "Value") "LiPo 1S 3.7V")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "LiPo 1S 3.7V")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "BAT+")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "BAT-")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "pico_rig")
+			(part "PicoModule")
+			(description "Raspberry Pi Pico")
+			(fields
+				(field
+					(name "Reference") "U")
+				(field
+					(name "Value") "Raspberry Pi Pico")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Raspberry Pi Pico")
+			)
+			(pins
+				(pin
+					(num "4")
+					(name "GP2")
+					(type "passive")
+				)
+				(pin
+					(num "5")
+					(name "GP3")
+					(type "passive")
+				)
+				(pin
+					(num "6")
+					(name "GP4")
+					(type "passive")
+				)
+				(pin
+					(num "7")
+					(name "GP5")
+					(type "passive")
+				)
+				(pin
+					(num "9")
+					(name "GP6")
+					(type "passive")
+				)
+				(pin
+					(num "17")
+					(name "GP13")
+					(type "passive")
+				)
+				(pin
+					(num "21")
+					(name "GP16")
+					(type "passive")
+				)
+				(pin
+					(num "24")
+					(name "GP18")
+					(type "passive")
+				)
+				(pin
+					(num "25")
+					(name "GP19")
+					(type "passive")
+				)
+				(pin
+					(num "31")
+					(name "GP26")
+					(type "passive")
+				)
+				(pin
+					(num "32")
+					(name "GP27")
+					(type "passive")
+				)
+				(pin
+					(num "36")
+					(name "3V3")
+					(type "passive")
+				)
+				(pin
+					(num "37")
+					(name "3V3_EN")
+					(type "passive")
+				)
+				(pin
+					(num "38")
+					(name "GND")
+					(type "passive")
+				)
+				(pin
+					(num "39")
+					(name "VSYS")
+					(type "passive")
+				)
+				(pin
+					(num "40")
+					(name "VBUS")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "pico_rig")
+			(part "R")
+			(description "Resistor")
+			(fields
+				(field
+					(name "Reference") "R")
+				(field
+					(name "Value") "Resistor")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Resistor")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "pico_rig")
+			(part "SD_Module")
+			(description "microSD Card Module (SPI)")
+			(fields
+				(field
+					(name "Reference") "U")
+				(field
+					(name "Value") "microSD Card Module (SPI)")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "microSD Card Module (SPI)")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "3V3")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "VCC")
+					(type "passive")
+				)
+				(pin
+					(num "3")
+					(name "GND")
+					(type "passive")
+				)
+				(pin
+					(num "4")
+					(name "CS")
+					(type "passive")
+				)
+				(pin
+					(num "5")
+					(name "MOSI")
+					(type "passive")
+				)
+				(pin
+					(num "6")
+					(name "MISO")
+					(type "passive")
+				)
+				(pin
+					(num "7")
+					(name "SCK")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "pico_rig")
+			(part "TFT_ST7789")
+			(description "ST7789 240x320 SPI TFT")
+			(fields
+				(field
+					(name "Reference") "U")
+				(field
+					(name "Value") "ST7789 240x320 SPI TFT")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "ST7789 240x320 SPI TFT")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "VCC")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "GND")
+					(type "passive")
+				)
+				(pin
+					(num "3")
+					(name "SCL")
+					(type "passive")
+				)
+				(pin
+					(num "4")
+					(name "SDA")
+					(type "passive")
+				)
+				(pin
+					(num "5")
+					(name "DC")
+					(type "passive")
+				)
+				(pin
+					(num "6")
+					(name "RES")
+					(type "passive")
+				)
+				(pin
+					(num "7")
+					(name "CS")
+					(type "passive")
+				)
+				(pin
+					(num "8")
+					(name "BLK")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "pico_rig")
+			(part "TP4057")
+			(description "TP4057 LiPo Charger")
+			(fields
+				(field
+					(name "Reference") "U")
+				(field
+					(name "Value") "TP4057 LiPo Charger")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "TP4057 LiPo Charger")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "IN+")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "IN-")
+					(type "passive")
+				)
+				(pin
+					(num "3")
+					(name "BAT+")
+					(type "passive")
+				)
+				(pin
+					(num "4")
+					(name "BAT-")
+					(type "passive")
+				)
+				(pin
+					(num "5")
+					(name "OUT+")
+					(type "passive")
+				)
+				(pin
+					(num "6")
+					(name "OUT-")
+					(type "passive")
+				)
+			)
+		)
+	)
+	(libraries)
+	(nets
+		(net
+			(code "1")
+			(name "+3V3")
+			(class "Default")
+			(node
+				(ref "C2")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "C3")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "DISP1")
+				(pin "1")
+				(pinfunction "VCC_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "ENC1")
+				(pin "5")
+				(pinfunction "+_5")
+				(pintype "passive")
+			)
+			(node
+				(ref "R1")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "R2")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "SD1")
+				(pin "2")
+				(pinfunction "VCC_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "U1")
+				(pin "36")
+				(pinfunction "3V3_36")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "2")
+			(name "/BL")
+			(class "Default")
+			(node
+				(ref "DISP1")
+				(pin "8")
+				(pinfunction "BLK_8")
+				(pintype "passive")
+			)
+			(node
+				(ref "U1")
+				(pin "9")
+				(pinfunction "GP6_9")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "3")
+			(name "/SD_CS")
+			(class "Default")
+			(node
+				(ref "R2")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "SD1")
+				(pin "4")
+				(pinfunction "CS_4")
+				(pintype "passive")
+			)
+			(node
+				(ref "U1")
+				(pin "7")
+				(pinfunction "GP5_7")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "4")
+			(name "/TFT_CS")
+			(class "Default")
+			(node
+				(ref "DISP1")
+				(pin "7")
+				(pinfunction "CS_7")
+				(pintype "passive")
+			)
+			(node
+				(ref "R1")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "U1")
+				(pin "32")
+				(pinfunction "GP27_32")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "5")
+			(name "GND")
+			(class "Default")
+			(node
+				(ref "C1")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C2")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C3")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "CHG1")
+				(pin "2")
+				(pinfunction "IN-_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "CHG1")
+				(pin "6")
+				(pinfunction "OUT-_6")
+				(pintype "passive")
+			)
+			(node
+				(ref "DISP1")
+				(pin "2")
+				(pinfunction "GND_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "ENC1")
+				(pin "4")
+				(pinfunction "GND_4")
+				(pintype "passive")
+			)
+			(node
+				(ref "SD1")
+				(pin "3")
+				(pinfunction "GND_3")
+				(pintype "passive")
+			)
+			(node
+				(ref "U1")
+				(pin "38")
+				(pinfunction "GND_38")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "6")
+			(name "Net-(BAT1-BAT+)")
+			(class "Default")
+			(node
+				(ref "BAT1")
+				(pin "1")
+				(pinfunction "BAT+_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "CHG1")
+				(pin "3")
+				(pinfunction "BAT+_3")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "7")
+			(name "Net-(BAT1-BAT-)")
+			(class "Default")
+			(node
+				(ref "BAT1")
+				(pin "2")
+				(pinfunction "BAT-_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "CHG1")
+				(pin "4")
+				(pinfunction "BAT-_4")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "8")
+			(name "Net-(DISP1-DC)")
+			(class "Default")
+			(node
+				(ref "DISP1")
+				(pin "5")
+				(pinfunction "DC_5")
+				(pintype "passive")
+			)
+			(node
+				(ref "U1")
+				(pin "31")
+				(pinfunction "GP26_31")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "9")
+			(name "Net-(DISP1-RES)")
+			(class "Default")
+			(node
+				(ref "DISP1")
+				(pin "6")
+				(pinfunction "RES_6")
+				(pintype "passive")
+			)
+			(node
+				(ref "U1")
+				(pin "6")
+				(pinfunction "GP4_6")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "10")
+			(name "Net-(DISP1-SCL)")
+			(class "Default")
+			(node
+				(ref "DISP1")
+				(pin "3")
+				(pinfunction "SCL_3")
+				(pintype "passive")
+			)
+			(node
+				(ref "SD1")
+				(pin "7")
+				(pinfunction "SCK_7")
+				(pintype "passive")
+			)
+			(node
+				(ref "U1")
+				(pin "24")
+				(pinfunction "GP18_24")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "11")
+			(name "Net-(DISP1-SDA)")
+			(class "Default")
+			(node
+				(ref "DISP1")
+				(pin "4")
+				(pinfunction "SDA_4")
+				(pintype "passive")
+			)
+			(node
+				(ref "SD1")
+				(pin "5")
+				(pinfunction "MOSI_5")
+				(pintype "passive")
+			)
+			(node
+				(ref "U1")
+				(pin "25")
+				(pinfunction "GP19_25")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "12")
+			(name "Net-(ENC1-CLK)")
+			(class "Default")
+			(node
+				(ref "ENC1")
+				(pin "1")
+				(pinfunction "CLK_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U1")
+				(pin "4")
+				(pinfunction "GP2_4")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "13")
+			(name "Net-(ENC1-DT)")
+			(class "Default")
+			(node
+				(ref "ENC1")
+				(pin "2")
+				(pinfunction "DT_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "U1")
+				(pin "5")
+				(pinfunction "GP3_5")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "14")
+			(name "Net-(ENC1-SW)")
+			(class "Default")
+			(node
+				(ref "ENC1")
+				(pin "3")
+				(pinfunction "SW_3")
+				(pintype "passive")
+			)
+			(node
+				(ref "U1")
+				(pin "17")
+				(pinfunction "GP13_17")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "15")
+			(name "Net-(SD1-MISO)")
+			(class "Default")
+			(node
+				(ref "SD1")
+				(pin "6")
+				(pinfunction "MISO_6")
+				(pintype "passive")
+			)
+			(node
+				(ref "U1")
+				(pin "21")
+				(pinfunction "GP16_21")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "16")
+			(name "VBUS")
+			(class "Default")
+			(node
+				(ref "CHG1")
+				(pin "1")
+				(pinfunction "IN+_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U1")
+				(pin "40")
+				(pinfunction "VBUS_40")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "17")
+			(name "VSYS")
+			(class "Default")
+			(node
+				(ref "C1")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "CHG1")
+				(pin "5")
+				(pinfunction "OUT+_5")
+				(pintype "passive")
+			)
+			(node
+				(ref "U1")
+				(pin "39")
+				(pinfunction "VSYS_39")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "18")
+			(name "unconnected-(SD1-3V3-Pad1)")
+			(class "Default")
+			(node
+				(ref "SD1")
+				(pin "1")
+				(pinfunction "3V3_1")
+				(pintype "passive+no_connect")
+			)
+		)
+		(net
+			(code "19")
+			(name "unconnected-(U1-3V3_EN-Pad37)")
+			(class "Default")
+			(node
+				(ref "U1")
+				(pin "37")
+				(pinfunction "3V3_EN_37")
+				(pintype "passive+no_connect")
+			)
+		)
+	)
+)

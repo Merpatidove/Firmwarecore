@@ -1,0 +1,19 @@
+{
+  "name": "sim",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "sim": "tsx rig-sim.ts ../pico_sim/.pio/build/pico/firmware.uf2",
+    "gui": "tsx rig-server.ts"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "rp2040js": "^1.4.3",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2",
+    "uf2": "^2.0.0"
+  }
+}

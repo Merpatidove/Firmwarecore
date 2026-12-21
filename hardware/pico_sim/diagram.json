@@ -1,0 +1,34 @@
+{
+  "version": 1,
+  "author": "Bacakilat hardware pipeline",
+  "editor": "wokwi",
+  "parts": [
+    { "id": "pico", "type": "wokwi-pi-pico", "attrs": {} },
+    { "id": "tft", "type": "wokwi-ili9341", "attrs": {} },
+    { "id": "sd", "type": "wokwi-microsd-card", "attrs": {} },
+    { "id": "enc", "type": "wokwi-ky-040", "attrs": {} }
+  ],
+  "connections": [
+    ["pico:GP18", "tft:SCK", "yellow", []],
+    ["pico:GP18", "sd:SCK", "yellow", []],
+    ["pico:GP19", "tft:MOSI", "green", []],
+    ["pico:GP19", "sd:DI", "green", []],
+    ["pico:GP16", "sd:DO", "brown", []],
+    ["pico:GP27", "tft:CS", "gray", []],
+    ["pico:GP26", "tft:D/C", "orange", []],
+    ["pico:GP4", "tft:RST", "white", []],
+    ["pico:GP6", "tft:LED", "purple", []],
+    ["pico:GP5", "sd:CS", "blue", []],
+    ["pico:GP2", "enc:CLK", "blue", []],
+    ["pico:GP3", "enc:DT", "green", []],
+    ["pico:GP13", "enc:SW", "purple", []],
+    ["pico:3V3", "tft:VCC", "red", []],
+    ["pico:3V3", "sd:VCC", "red", []],
+    ["pico:3V3", "enc:VCC", "red", []],
+    ["pico:GND.1", "tft:GND", "black", []],
+    ["pico:GND.1", "sd:GND", "black", []],
+    ["pico:GND.1", "enc:GND", "black", []],
+    ["$serialMonitor:RX", "pico:GP0", "", []],
+    ["$serialMonitor:TX", "pico:GP1", "", []]
+  ]
+}

@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Bacakilat — assembled product v2</title>
+<script type="importmap">
+{ "imports": { "three": "./three.module.js", "three/addons/": "./" } }
+</script>
+<style>
+  html,body{margin:0;height:100%;background:#101317;color:#c9d1d9;font:13px/1.5 system-ui,sans-serif;overflow:hidden}
+  .hud{position:fixed;top:10px;left:10px;background:rgba(16,19,23,.85);border:1px solid #2c3440;border-radius:8px;padding:10px 14px;z-index:2}
+  .hud b{color:#e6edf3}
+  button{background:#1c222b;color:#c9d1d9;border:1px solid #2c3440;border-radius:6px;padding:4px 10px;margin-top:6px;cursor:pointer;font:12px system-ui}
+  button:hover{background:#242c37}
+  #err{position:fixed;top:110px;left:10px;color:#f66;z-index:2;white-space:pre}
+</style>
+</head>
+<body>
+<div class="hud">
+  <b>Bacakilat — assembled product (user STL v2)</b>
+  <div id="row"><button id="btnShell">Show shell</button> <button id="btnTray">Show tray</button></div>
+</div>
+<div id="err"></div>
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/OrbitControls.js';
+import { STLLoader } from './STLLoader.js';
+
+const err = (m) => { document.getElementById('err').textContent = m; };
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x101317);
+const camera = new THREE.PerspectiveCamera(40, innerWidth / innerHeight, 0.5, 2000);
+const renderer = new THREE.WebGLRenderer({ antialias: true });
+renderer.setSize(innerWidth, innerHeight);
+document.body.appendChild(renderer.domElement);
+addEventListener('resize', () => {
+  renderer.setSize(innerWidth, innerHeight);
+  camera.aspect = innerWidth / innerHeight;
+  camera.updateProjectionMatrix();
+});
+scene.add(new THREE.DirectionalLight(0xffffff, 1.6).translateX(120).translateY(-150).translateZ(180));
+scene.add(new THREE.DirectionalLight(0xdde6ff, 0.5).translateX(-120).translateY(90).translateZ(120));
+scene.add(new THREE.AmbientLight(0x9aa4b5, 0.9));
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.update();
+
+function addSTL(url, { color = 0x9fb2c4, opacity = 1, name = '' } = {}) {
+  return fetch(url)
+    .then(r => { if (!r.ok) throw new Error(r.status + ' ' + url); return r.arrayBuffer(); })
+    .then(buf => {
+      const geo = new STLLoader().parse(buf);
+      geo.computeVertexNormals();
+      const mat = new THREE.MeshStandardMaterial({
+        color, roughness: 0.6, metalness: 0.15,
+        transparent: opacity < 1, opacity, depthWrite: opacity >= 1,
+      });
+      const m = new THREE.Mesh(geo, mat);
+      m.userData.label = name;
+      scene.add(m);
+      return m;
+    });
+}
+
+let body, shell = null, tray = null;
+try {
+  body = await addSTL('./stl/bacakilat_assembled.stl', { color: 0x8fa3b5, name: 'assembled v2' });
+  shell = await addSTL('./stl/bacakilat_shell.stl', { color: 0x9fb2c4, opacity: 0.0, name: 'shell' });
+  tray  = await addSTL('./stl/bacakilat_tray.stl',  { color: 0x7a8ba0, opacity: 0.0, name: 'tray' });
+} catch (e) { err('load: ' + e.message); }
+
+const box = new THREE.Box3().setFromObject(body);
+const size = new THREE.Vector3(); box.getSize(size);
+const ctr = new THREE.Vector3(); box.getCenter(ctr);
+scene.position.sub(ctr);
+const d = Math.max(size.x, size.y, size.z) * 2.0;
+camera.position.set(d * 0.75, -d * 0.85, d * 0.55);
+controls.target.set(0, 0, 0);
+controls.update();
+document.title = `v2 ${size.x.toFixed(0)}x${size.y.toFixed(0)}x${size.z.toFixed(0)}mm`;
+
+const btn = (id, mesh) => {
+  let on = false;
+  document.getElementById(id).onclick = () => {
+    on = !on;
+    mesh.material.opacity = on ? 0.35 : 0.0;
+    mesh.material.transparent = on;
+    mesh.material.depthWrite = !on;
+    mesh.visible = on || mesh.material.opacity > 0;
+    document.getElementById(id).textContent = mesh.userData.label + (on ? ' off' : '');
+  };
+};
+btn('btnShell', shell);
+btn('btnTray', tray);
+
+renderer.setAnimationLoop(() => { controls.update(); renderer.render(scene, camera); });
+</script>
+</body>
+</html>

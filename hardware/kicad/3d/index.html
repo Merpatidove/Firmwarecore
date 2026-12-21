@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Bacakilat Pico Rig — assembled 3D mockup</title>
+<script type="importmap">
+{ "imports": { "three": "./three.module.js", "three/addons/": "./" } }
+</script>
+<style>
+  html,body{margin:0;height:100%;background:#101317;color:#c9d1d9;font:13px/1.5 system-ui,sans-serif;overflow:hidden}
+  .hud{position:fixed;top:10px;left:10px;background:rgba(16,19,23,.85);border:1px solid #2c3440;border-radius:8px;padding:10px 14px;max-width:430px;z-index:2}
+  .hud h1{font-size:14px;margin:0 0 4px}
+  .hud p{margin:2px 0;color:#8b949e}
+  .legend{position:fixed;bottom:10px;left:10px;background:rgba(16,19,23,.85);border:1px solid #2c3440;border-radius:8px;padding:8px 12px;display:flex;gap:12px;flex-wrap:wrap;font-size:12px;max-width:70vw;z-index:2}
+  .sw{display:inline-block;width:11px;height:11px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+  #netinfo{position:fixed;bottom:10px;right:10px;background:rgba(16,19,23,.9);border:1px solid #2c3440;border-radius:8px;padding:8px 12px;font-size:12px;max-width:330px;display:none;z-index:2}
+  b{color:#e6edf3}
+</style>
+</head>
+<body>
+<div class="hud">
+  <h1>Bacakilat — Pico rig, assembled mockup</h1>
+  <p><b>Drag</b> rotate · <b>wheel</b> zoom · <b>right-drag</b> pan · hover a wire to identify its net</p>
+  <p>Jumper colors = nets, routed per the verified netlist (17 nets, pin-for-pin).</p>
+</div>
+<div class="legend" id="legend"></div>
+<div id="netinfo"></div>
+<script type="module" src="./bundle.js"></script>
+</body>
+</html>

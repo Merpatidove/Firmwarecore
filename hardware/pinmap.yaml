@@ -1,0 +1,68 @@
+# pinmap.yaml — single source of truth for the Pico RSVP reader rig
+# Every diagram/sim/BOM is generated from this. Edit HERE, regenerate everywhere.
+# rules: see lint_pins.py (3v3 logic, ADC range, no 5V into GPIO, SPI0 mapping)
+
+project: rsvp-pico-reader
+revision: a1
+
+mcu:
+  name: Raspberry Pi Pico (RP2040)
+  logic_v: 3.3
+  adc_max_v: 3.3
+  part: board-pi-pico          # Wokwi type
+  refs: [U1]
+
+buses:
+  spi0:                        # LCD (write-only) + microSD share one bus
+    sck: GP18
+    mosi: GP19
+    miso: GP16                 # owned by SD card; LCD has no MISO
+
+devices:
+  - id: U1
+    name: Raspberry Pi Pico
+    type: mcu
+
+  - id: DISP1
+    name: ST7789 2.25" SPI TFT module (8-pin, CS present)
+    note: CS on GP27 per user sketch; confirmed part "TFT 2.25 inch ST7789 SPI 8-Pin"
+    wires:
+      CS:        { pin: GP27, color: grey }
+      SDA(MOSI): { pin: GP19, color: green }
+      SCL(SCK):  { pin: GP18, color: yellow }
+      RST:       { pin: GP4,  color: white }
+      DC:        { pin: GP26, color: orange }
+      VCC:       { pin: 3V3,  color: red }
+      GND:       { pin: GND,  color: black }
+      BLK:       { pin: GP6,  color: purple }   # backlight, drive HIGH
+
+  - id: SD1
+    name: microSD card module (SPI, 3.3V)
+    wires:
+      CS:   { pin: GP5,  color: blue }
+      SCK:  { pin: GP18, color: yellow }
+      MOSI: { pin: GP19, color: green }
+      MISO: { pin: GP16, color: brown }
+      VCC:  { pin: 3V3,  color: red }
+      GND:  { pin: GND,  color: black }
+
+  - id: ENC1
+    name: KY-040 rotary encoder (pushbutton shaft)
+    wires:
+      CLK(A): { pin: GP2,  color: blue }
+      DT(B):  { pin: GP3,  color: green }
+      SW:     { pin: GP13, color: purple }
+      +:      { pin: 3V3,  color: red }
+      GND:    { pin: GND,  color: black }
+
+notes:
+  - LCD CS on GP27; SD CS on GP5; both idle HIGH before SPI.begin().
+  - CS lines benefit from pull-ups so boot-time floating GPIOs cannot select
+    card or panel mid-power-up.
+  - All logic 3.3V; no 5V peripherals allowed on this rig.
+  - Battery sense plan - use the Pico internal VSYS divider (ADC3 / GP29,
+    not broken out) instead of an external GP27/GP28 divider; keeps GP27
+    for CS.
+  - Power and brownout rules of record live in hardware/README.md (Power
+    section).
+

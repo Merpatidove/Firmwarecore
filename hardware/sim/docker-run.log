@@ -1,0 +1,12 @@
+# Official rig-sim run - Docker Lab VM 103 (skyvern-c), image node:20-slim
+added 7 packages in 50s
+== rig-sim (holistic) ==
+  PASS  firmware booted (uart "[rig] boot")
+  PASS  SD card mounted by firmware (sd=ok) - [rig] sd=ok
+  PASS  SD command handshake ran - 6 cmds, last=CMD17
+  PASS  LCD initialized (SLPOUT + DISPON + RAMWR)
+  PASS  encoder reported 5 steps - [rig] val=0,[rig] val=1,[rig] val=2,[rig] val=3,[rig] val=4,[rig] val=5
+  PASS  button press detected - press=1 val=5
+  PASS  SD received block writes - 5 sectors
+  PASS  LOG.TXT on card holds the press log - "Press 1, Val=5\r\n"
+rig-sim: 0 failure(s) | SD: 19 cmds, 4 reads, 5 writes (0 multi-read, 5 multi-write) | LCD: init seq ok (pixel phase not observable in rp2040js) | UART: 141 bytes
